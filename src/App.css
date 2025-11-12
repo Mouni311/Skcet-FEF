@@ -1,0 +1,280 @@
+     
+.title{
+  text-align: center;
+  color:rebeccapurple;
+  margin-bottom: 20px; /* Added spacing */
+}
+
+/* Changed body to app-container class to target main div in App.js */
+.app-container{ 
+  background-color: blanchedalmond;
+  display: flex; 
+  flex-direction: column; /* Stack children vertically */
+  align-items: center; /* Center horizontally */
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh; /* Ensure background covers full screen height */
+  box-sizing: border-box;
+}
+
+input{
+  height: 40px;
+  width: 30%;
+  margin-right: 30px;
+  font-size: large;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  border: 1px solid #ccc; 
+  border-radius: 4px; 
+  padding: 0 10px; 
+  box-sizing: border-box; /* Ensure padding/border is included in width */
+}
+
+button {
+   height: 40px; /* Made height consistent with input */
+   width: auto; 
+   padding: 0 15px; 
+   margin-right: 10px; 
+   background-color: cadetblue;
+   color: white; 
+   border: none; 
+   border-radius: 4px; 
+   cursor: pointer; 
+   font-size: large;
+   transition: background-color 0.3s; 
+}
+
+button:hover{
+   background-color: #5f9ea0; 
+}
+
+.box{
+  text-align: center;
+  background-color: #fff; 
+  padding: 20px;
+  border-radius: 8px; 
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+  max-width: 600px; 
+  width: 100%; /* Ensure it takes full width up to max-width */
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.todos{ /* Note: changed from .todo to .todos based on your App.js code */
+  font-family: cursive;
+  color: darkslategrey;
+  max-width: 600px; 
+  width: 100%;
+  margin: 20px auto; 
+  background-color: #fff; 
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  box-sizing: border-box;
+}
+
+/* Styles for individual list items */
+.todos > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.todos > div:last-child {
+    border-bottom: none; 
+}
+
+.todos h2 {
+    margin: 0;
+    font-size: 1.1em;
+    flex-grow: 1;
+    text-align: left;
+    padding-right: 10px; 
+}
+
+/* Added style for the inline input box that appears on edit */
+.todos input {
+    height: 30px;
+    width: 150px;
+    margin-right: 10px;
+    font-size: medium;
+    padding: 0 5px;
+}
+
+/* --- Global Styles & Resets --- */
+:root {
+  --primary-color: #007bff; /* Blue for primary actions */
+  --text-color: #333;      /* Dark gray for main text */
+  --background-color: #f4f7fa; /* Light gray background */
+  --card-bg: #fff;        /* White background for forms/content */
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  --border-radius: 8px;   /* Rounded corners */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* --- Header Styling --- */
+header {
+  background-color: var(--card-bg);
+  padding: 15px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  justify-content: center; /* Center the links within the header */
+  align-items: center;
+  gap: 20px; /* Space between links */
+}
+
+header a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 5px 10px;
+  transition: color 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
+}
+
+header a:hover {
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* Optional: add a class for active link if you use NavLink */
+/* .active-link {
+    border-bottom: 2px solid var(--primary-color);
+} */
+
+
+/* --- Main Content Area --- */
+.main-content {
+  flex-grow: 5;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Align forms/content to the top initially */
+}
+
+
+/* --- General Form and Card Styling (for Login/Signup/Home) --- */
+.card {
+  background-color: var(--card-bg);
+  padding: 50px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  width: 150%;
+  max-width: 600px;
+  margin: 20px 0;
+}
+
+.card h2 {
+  color: var(--primary-color);
+  margin-bottom: 25px;
+  text-align: center;
+  border-bottom: 2px solid var(--background-color);
+  padding-bottom: 10px;
+}
+
+/* --- Input Group Styling --- */
+.form-group {
+  margin-bottom: 20px;
+  align-items: center;
+  align-content: center;
+}
+
+.form-group label {
+  display: flex;
+  margin-bottom: 8px;
+  font-weight: 500;
+  align-items: center;
+  align-content: center;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: var(--border-radius);
+  font-size: 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* --- Button Styling --- */
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3; /* Darker blue on hover */
+  transform: translateY(-1px);
+}
+
+/* --- Home Page Specific Styling --- */
+.home-container {
+  text-align: center;
+}
+
+.home-container h1 {
+    font-size: 5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.home-container p {
+    font-size: 1.2rem;
+    color: var(--text-color);
+}
+
+
+
+
+
+
+.app-header {
+  background-color: antiquewhite;
+  padding: 15px 40px; /* Added more padding on the sides */
+  justify-content: space-between; /* Pushes the title to the left, links to the right */
+  align-items: center;
+}
+
+.app-title {
+    font: size 0px;
+    font-weight: 1000;
+    letter-spacing: 1px;
+}
+
+.header-nav {
+    display: flex;
+    gap: 30px; /* Space between the navigation links */
+    align-items: center;
+}
